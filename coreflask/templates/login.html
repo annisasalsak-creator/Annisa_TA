@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>login</title>
+    <style>
+        /* Import font elegan */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Poppins:wght@300;400;500&display=swap');
+body {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    background: linear-gradient(
+        rgba(0, 0, 0, 0.55),
+        rgba(0, 0, 0, 0.55)
+    ),
+    url('https://images.unsplash.com/photo-1528605248644-14dd04022da1?auto=format&fit=crop&w=1920&q=80');
+    background-size: cover;
+    background-position: center;
+    font-family: 'Poppins', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+
+/* Card login */
+.login-container {
+    background: #fff8f0;
+    padding: 35px 40px;
+    width: 360px;
+    border-radius: 14px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+    text-align: center;
+}
+
+/* Judul */
+.login-container h2 {
+    font-family: 'Playfair Display', serif;
+    color: #5a2e0f;
+    margin-bottom: 25px;
+    font-size: 26px;
+}
+
+/* Error */
+.error {
+    background: #ffd6d6;
+    color: #a00000;
+    padding: 10px;
+    border-radius: 6px;
+    margin-bottom: 15px;
+    font-size: 14px;
+}
+
+/* Label */
+.login-container label {
+    display: block;
+    text-align: left;
+    margin-bottom: 6px;
+    font-weight: 500;
+    color: #4a2c1a;
+}
+
+/* Input */
+.login-container input[type="text"],
+.login-container input[type="password"] {
+    width: 100%;
+    padding: 11px;
+    margin-bottom: 18px;
+    border-radius: 8px;
+    border: 1px solid #c9a77d;
+    outline: none;
+    font-size: 14px;
+    background: #fffdf9;
+}
+
+.login-container input:focus {
+    border-color: #8b4513;
+    box-shadow: 0 0 5px rgba(139, 69, 19, 0.5);
+}
+
+/* Tombol */
+.login-container input[type="submit"] {
+    width: 100%;
+    padding: 12px;
+    background: linear-gradient(135deg, #8b4513, #5a2e0f);
+    color: #fff;
+    border: none;
+    border-radius: 30px;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.login-container input[type="submit"]:hover {
+    background: linear-gradient(135deg, #a0522d, #6b3a1a);
+    transform: translateY(-2px);
+}
+
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <h2>Form Login / Pengguna</h2>
+
+        {% if error %}
+        <p class="error">{{ error }}</p>
+        {% endif %}
+
+        <form method="post">
+            <label>Username:</label>
+            <input type="text" name="username" required>
+
+            <label>Password:</label>
+            <input type="password" name="password" required>
+
+            <input type="submit" value="Login / Submit">
+        </form>
+    </div>
+</body>
+</html>
